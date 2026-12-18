@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قمرة | QOMRA</title>
+<style>
+@font-face{font-family:Almarai;src:url(assets/fonts/al-arabic-400.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Almarai;src:url(assets/fonts/al-latin-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Almarai;src:url(assets/fonts/al-arabic-800.woff2) format('woff2');font-weight:800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:Almarai;src:url(assets/fonts/al-latin-800.woff2) format('woff2');font-weight:800;font-display:swap}
+:root{--bg:#f4f2ee;--ink:#131110;--muted:#6b6660;--line:#ddd8d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:Almarai,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{width:min(1240px,93vw);margin:0 auto}
+header{padding:26px 0 0}
+.nav{display:flex;align-items:flex-start;justify-content:space-between;gap:30px}
+.logo{font-size:19px;font-weight:800;line-height:1.15;letter-spacing:.02em}
+.logo span{display:block;font-size:11px;font-weight:400;letter-spacing:.32em;margin-top:2px}
+nav.links{display:flex;gap:34px;font-size:14px;margin-top:4px}
+nav.links a.on{position:relative;font-weight:800}
+nav.links a.on:after{content:"";position:absolute;right:0;left:0;bottom:-8px;height:1px;background:var(--ink)}
+.nav-left{display:flex;align-items:center;gap:16px;margin-top:2px}
+.toggle{width:56px;height:26px;border:1px solid var(--ink);border-radius:999px;display:flex;align-items:center;padding:2px;gap:2px}
+.toggle i{width:20px;height:20px;border-radius:50%;background:var(--ink)}
+.toggle i:last-child{background:transparent;border:1px solid #b9b3aa}
+.contact{display:flex;align-items:center;gap:8px;font-size:13px}
+.contact svg{width:14px;height:14px}
+.hero{padding:34px 0 0}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.stamp{width:150px;height:150px;flex:0 0 auto;margin-top:8px}
+.stamp svg{width:100%;height:100%}
+.stamp text{font-size:11.5px;fill:var(--ink);font-family:Almarai}
+.scroll-btn{width:38px;height:38px;border:1px solid #b9b3aa;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#4a453f}
+.display{font-size:clamp(56px,10.4vw,150px);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin-top:-46px}
+.display .l1{padding-right:2%}
+.display .l2{padding-right:26%;margin-top:-.04em}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:56px;font-size:12.5px;line-height:2;color:#3a3530}
+.info h4{font-size:12.5px;font-weight:400;color:var(--muted);margin-bottom:2px}
+.info a{display:flex;align-items:center;gap:6px;direction:ltr;justify-content:flex-end;font-weight:700;font-size:12.5px}
+.info .ar{direction:rtl}
+.logos{margin-top:64px;padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:26px;overflow:hidden}
+.logos .mk{display:flex;align-items:center;gap:7px;color:#1d1a17;opacity:.9;white-space:nowrap}
+.logos .mk b{font-size:15px;font-weight:800;letter-spacing:.06em}
+.logos .mk i{font-size:11px;font-weight:400;letter-spacing:.24em;display:block;line-height:1.2}
+.logos .mk em{font-style:normal;font-size:19px;font-weight:400}
+.logos .mk .g{width:22px;height:22px;border:1.6px solid #1d1a17;display:grid;place-items:center;font-size:9px;border-radius:2px}
+.logos .mk .g.round{border-radius:50%}
+.logos .mk .g.dia{transform:rotate(45deg)}
+.band{margin:26px 0 0;padding-bottom:0}
+.band img{width:100%;height:clamp(280px,34vw,520px);object-fit:cover;object-position:center 60%;filter:saturate(.95) contrast(1.02)}
+footer{padding:40px 0 34px}
+.f-in{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px}
+.f-in .credit{color:var(--ink)}
+@media(max-width:900px){
+nav.links,.stamp{display:none}
+.display{font-size:clamp(46px,13vw,90px);margin-top:22px}
+.display .l2{padding-right:12%}
+.info{grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.logos{gap:18px;flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:560px){
+.nav{gap:12px}
+.info{grid-template-columns:1fr}
+.display{font-size:clamp(40px,12.5vw,60px)}
+.hero-top{gap:10px}
+.f-in{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="nav">
+    <div class="logo">قمرة<span>QOMRA</span></div>
+    <nav class="links"><a class="on" href="#">الرئيسية</a><a href="#about">عن قمرة</a><a href="#work">أعمالنا</a><a href="#events">الفعاليات</a><a href="#blog">المدونة</a></nav>
+    <div class="nav-left">
+      <button class="toggle" aria-label="تبديل المظهر"><i></i><i></i></button>
+      <a class="contact" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5c0-.6.4-1 1-1h3l1.5 4-2 1.5a12 12 0 006 6l1.5-2 4 1.5v3c0 .6-.4 1-1 1A15 15 0 014 5z"/></svg>تواصل معنا</a>
+    </div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-top">
+    <div class="scroll-btn">↓</div>
+    <div class="stamp">
+      <svg width="150" height="150" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+        <defs><path id="cir" d="M80,80 m-60,0 a60,60 0 1,1 120,0 a60,60 0 1,1 -120,0"/></defs>
+        <text font-size="12" fill="#131110"><textPath href="#cir" xlink:href="#cir" startOffset="0">مجموعة قمرة للاستشارات الإعلامية ·</textPath></text>
+        <text font-size="12" fill="#131110"><textPath href="#cir" xlink:href="#cir" startOffset="50%">قمرة · الرياض · المملكة العربية السعودية</textPath></text>
+        <g transform="translate(80,80)">
+          <path d="M0,-24 L9,-9 L24,0 L9,9 L0,24 L-9,9 L-24,0 L-9,-9 Z" fill="none" stroke="#1b3a6b" stroke-width="1.5"/>
+          <path d="M0,-14 L5,-5 L14,0 L5,5 L0,14 L-5,5 L-14,0 L-5,-5 Z" fill="#1b3a6b" opacity=".85"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="display"><div class="l1">مرحباً بكم</div><div class="l2">في عالم قمرة</div></div>
+  <div class="info">
+    <div><h4>راسلنا عبر</h4><a href="mailto:hello@qomra.co"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:12px;height:12px"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>hello@qomra.co</a></div>
+    <div><h4>أو اتصل بنا</h4><a href="tel:+966541170270"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:12px;height:12px"><path d="M4 5c0-.6.4-1 1-1h3l1.5 4-2 1.5a12 12 0 006 6l1.5-2 4 1.5v3c0 .6-.4 1-1 1A15 15 0 014 5z"/></svg>+966 54 117 0270</a></div>
+    <div id="about">نحن شركة رائدة في تقديم الخدمات الإبداعية والاستشارات الإعلامية المتكاملة مقرها في قلب الرياض.</div>
+    <div>مهمتنا في إلهام العالم من خلال سرد القصص الأصيلة التي تعبّر عن الثقافة السعودية وإمكاناتها غير المحدودة.</div>
+  </div>
+  <div class="logos">
+    <span class="mk"><span class="g round">◆</span><span><b>QAF</b></span></span>
+    <span class="mk"><em>NUN</em></span>
+    <span class="mk"><span class="g">◈</span><span><i>SADR</i></span></span>
+    <span class="mk"><b style="font-size:21px;letter-spacing:-.02em">MIM</b></span>
+    <span class="mk"><span class="g dia">◇</span><span><b style="font-size:12px;letter-spacing:.18em">LAM</b></span></span>
+    <span class="mk"><em style="font-weight:800">AIN</em></span>
+    <span class="mk"><span class="g round">✳</span><span><i>TAA</i></span></span>
+    <span class="mk"><b style="font-size:13px;letter-spacing:.3em">HA</b></span>
+    <span class="mk"><span class="g">◉</span><span><b style="font-size:14px">DAL</b></span></span>
+    <span class="mk"><em>RAA</em></span>
+    <span class="mk"><span class="g round">✦</span><span><i>ZAY</i></span></span>
+    <span class="mk"><b style="font-size:12px;letter-spacing:.22em">WAW</b></span>
+  </div>
+</section>
+<section class="band" id="work"><img src="assets/img/turaif.jpg" alt="الدرعية التاريخية، حي طريف"></section>
+<footer id="contact"><div class="wrap"><div class="f-in">
+  <span>© 2026 قمرة · جميع الحقوق محفوظة · الصور: ويكيميديا كومنز (CC BY 3.0 pl)</span>
+  <span class="credit">تصميم وتطوير: عمر</span>
+</div></div></footer>
+</div>
+</body>
+</html>
